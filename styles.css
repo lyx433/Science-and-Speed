@@ -131,6 +131,30 @@ svg {
   transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 
+.upload-trigger {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.upload-trigger:focus-visible {
+  outline: 3px solid rgba(93, 143, 244, 0.45);
+  outline-offset: 3px;
+}
+
+.file-input-native {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
+}
+
 .button:hover {
   transform: translateY(-2px);
 }
@@ -433,6 +457,10 @@ svg {
   color: #646a61;
   font-size: 12px;
   font-weight: 600;
+}
+
+.mobile-upload-tip {
+  display: none;
 }
 
 .hero-notes span {
@@ -3995,6 +4023,18 @@ kbd {
 
   .hero-notes {
     gap: 10px 15px;
+  }
+
+  .mobile-upload-tip {
+    display: block;
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(93, 143, 244, 0.24);
+    border-radius: 12px;
+    background: var(--blue-wash);
+    color: #40598e;
+    font-size: 11px;
+    line-height: 1.65;
   }
 
   .hero-visual {

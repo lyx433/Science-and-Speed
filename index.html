@@ -39,12 +39,12 @@
         </nav>
         <div class="header-actions">
           <span class="local-pill"><i></i> 本地计算</span>
-          <button class="button button-dark button-small" data-open-file type="button">
+          <label class="button button-dark button-small upload-trigger" for="fileInput" role="button" tabindex="0">
             开始分析
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </button>
+          </label>
         </div>
       </header>
 
@@ -70,21 +70,24 @@
               移动跟拍测触地与腾空，把“感觉不够快”变成看得见、可复盘的训练依据。
             </p>
             <div class="hero-cta reveal reveal-delay-3">
-              <button class="button button-primary button-large" data-open-file type="button">
+              <label class="button button-primary button-large upload-trigger" for="fileInput" role="button" tabindex="0">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 上传短跑视频
-              </button>
+              </label>
               <button class="button button-ghost button-large" id="demoButton" type="button">
                 <span class="play-icon"><i></i></span>
                 先看示例分析
               </button>
             </div>
+            <p class="mobile-upload-tip">
+              手机端点击上传会直接打开系统相册或文件选择器；如果微信、OPPO 互联等内置浏览器无反应，请改用系统 Edge、Chrome 或 Safari 打开本页面。
+            </p>
             <div class="hero-notes reveal reveal-delay-4">
               <span>
                 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 9 3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                MP4 / MOV / HEVC / WebM
+                相册 / 文件 · MP4 / MOV / HEVC
               </span>
               <span>
                 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="m4 9 3.2 3.2L14 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -240,7 +243,7 @@
             <h2>你的训练视频，只留在你的设备里。</h2>
             <p>疾线是纯前端网页应用，不连接视频服务器。选择文件后，帧采样、HEVC 本地转码、轨迹估算、人体姿态识别和报告生成全部在浏览器完成；所需模型仅在对应功能启用时加载。</p>
           </div>
-          <button class="button button-light button-large" data-open-file type="button">选择一段视频试试</button>
+          <label class="button button-light button-large upload-trigger" for="fileInput" role="button" tabindex="0">选择一段视频试试</label>
         </section>
       </main>
 
@@ -273,10 +276,10 @@
             <span id="sourceBadge" class="source-badge">示例</span>
           </div>
           <div class="workspace-actions">
-            <button class="icon-button" id="replaceVideoButton" type="button" title="更换视频" aria-label="更换视频">
+            <label class="icon-button upload-trigger" id="replaceVideoButton" for="fileInput" role="button" tabindex="0" title="更换视频" aria-label="更换视频">
               <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8V4h4M18 14v4h-4M5.5 6.5A7 7 0 0 1 18 9M16.5 15.5A7 7 0 0 1 6 13" /></svg>
               <span>换一段视频</span>
-            </button>
+            </label>
             <button class="button button-dark button-small" id="exportButton" type="button">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 15v2h12v-2" /></svg>
               导出报告
@@ -778,8 +781,10 @@
     <input
       id="fileInput"
       type="file"
-      accept="video/mp4,video/quicktime,video/webm,video/*,.mp4,.mov,.m4v,.webm,.hevc,.h265"
-      hidden
+      class="file-input-native"
+      accept="video/*,.mp4,.mov,.m4v,.webm,.hevc,.h265"
+      aria-label="选择短跑视频"
+      tabindex="-1"
     />
     <div class="toast-region" id="toastRegion" aria-live="polite"></div>
   </body>
